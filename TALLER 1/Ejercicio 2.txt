@@ -1,0 +1,45 @@
+{EJERCICIO 2 - Escalera de zumbadores}
+iniciar-programa
+
+    define-nueva-instruccion gira-derecha como inicio
+        repetir 3 veces inicio
+            gira-izquierda;
+        fin;
+    fin;
+
+    define-nueva-instruccion media-vuelta como inicio
+        repetir 2 veces inicio
+            gira-izquierda;
+        fin;
+    fin;
+
+    define-nueva-instruccion llenar como inicio
+        deja-zumbador;
+        si frente-libre entonces inicio
+            avanza;
+            llenar;
+            media-vuelta;
+            avanza;
+            media-vuelta;
+        fin;
+    fin;
+
+    define-nueva-instruccion diagonal como inicio
+        llenar;
+        gira-izquierda;
+        si frente-libre entonces inicio
+            avanza;
+            gira-derecha;
+            avanza;
+        fin;
+    fin;
+
+    inicia-ejecucion
+        gira-derecha;
+        mientras frente-libre hacer inicio
+        diagonal;
+        fin;
+        apagate;
+    termina-ejecucion
+
+finalizar-programa

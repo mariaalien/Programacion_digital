@@ -1,0 +1,114 @@
+{ Ejercicio 3 - Recoger todos los zumbadores de la caja y dejarlos
+  en la esquina }
+  
+iniciar-programa
+
+    define-nueva-instruccion gira-derecha como inicio
+        repetir 3 veces inicio
+            gira-izquierda;
+        fin;
+    fin;
+
+    define-nueva-instruccion media-vuelta como inicio
+        repetir 2 veces inicio
+            gira-izquierda;
+        fin;
+    fin;
+
+    define-nueva-instruccion mirar-al-este como inicio
+        si orientado-al-norte entonces inicio
+            gira-derecha;
+        fin
+        sino si orientado-al-sur entonces inicio
+            gira-izquierda;
+        fin
+        sino si orientado-al-oeste entonces inicio
+            media-vuelta;
+        fin;
+    fin;
+
+    define-nueva-instruccion mirar-al-sur como inicio
+        si orientado-al-norte entonces inicio
+            media-vuelta;
+        fin
+        sino si orientado-al-este entonces inicio
+            gira-derecha;
+        fin
+        sino si orientado-al-oeste entonces inicio
+            gira-izquierda;
+        fin;
+    fin;
+
+    define-nueva-instruccion mirar-al-oeste como inicio
+        si orientado-al-norte entonces inicio
+            gira-izquierda;
+        fin
+        sino si orientado-al-sur entonces inicio
+            gira-derecha;
+        fin
+        sino si orientado-al-este entonces inicio
+            media-vuelta;
+        fin;
+    fin;
+
+    define-nueva-instruccion ir-a-esquina-inferior-izquierda como inicio
+        mirar-al-sur;
+        mientras frente-libre hacer inicio
+            avanza;
+        fin;
+        mirar-al-oeste;
+        mientras frente-libre hacer inicio
+            avanza;
+        fin;
+    fin;
+
+
+    define-nueva-instruccion recorrer-fila como inicio
+        mientras junto-a-zumbador hacer inicio
+            coge-zumbador;
+        fin;
+        si frente-libre entonces inicio
+            avanza;
+            recorrer-fila;
+        fin;
+    fin;
+
+    define-nueva-instruccion subir-y-continuar como inicio
+        si orientado-al-este entonces inicio
+            si izquierda-libre entonces inicio
+                gira-izquierda;
+                avanza;
+                gira-izquierda;
+                recorrer-fila;
+                subir-y-continuar;
+            fin;
+        fin
+        sino inicio
+            si derecha-libre entonces inicio
+                gira-derecha;
+                avanza;
+                gira-derecha;
+                recorrer-fila;
+                subir-y-continuar;
+            fin
+            sino inicio
+                mirar-al-este;
+                mientras frente-libre hacer inicio
+                    avanza;
+                fin;
+            fin;
+        fin;
+    fin;
+
+    inicia-ejecucion
+        ir-a-esquina-inferior-izquierda;
+        mirar-al-este;
+        recorrer-fila;
+        subir-y-continuar;
+        mientras algun-zumbador-en-la-mochila hacer inicio
+            deja-zumbador;
+        fin;
+        apagate;
+    termina-ejecucion
+
+finalizar-programa

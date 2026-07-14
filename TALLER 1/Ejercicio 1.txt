@@ -1,0 +1,39 @@
+{EJERCICIO 1 - Pasar obstaculos}
+iniciar-programa
+
+    define-nueva-instruccion gira-derecha como inicio
+        repetir 3 veces inicio
+            gira-izquierda;
+        fin;
+    fin;
+
+    define-nueva-instruccion pasar-obstaculo como inicio
+        gira-izquierda;                  
+        mientras derecha-bloqueada hacer inicio
+            avanza;                      
+        fin;
+        gira-derecha;                    
+        avanza;                        
+        gira-derecha;                    
+        mientras frente-libre hacer inicio
+            avanza;                      
+        fin;
+        gira-izquierda;              
+    fin;
+
+    inicia-ejecucion
+    
+    	gira-derecha; {Cuando Karel está orientado al norte}
+        mientras no junto-a-zumbador hacer inicio
+            si frente-libre entonces inicio
+                 avanza;
+            fin
+            sino inicio
+                pasar-obstaculo;
+            fin;
+        fin;
+        coge-zumbador;
+        apagate;
+
+    termina-ejecucion
+finalizar-programa

@@ -1,0 +1,62 @@
+{ Ejercicio 4 - Encontrar la salida de una caja}
+iniciar-programa
+
+    define-nueva-instruccion gira-derecha como inicio
+        repetir 3 veces inicio
+            gira-izquierda;
+        fin;
+    fin;
+
+    define-nueva-instruccion media-vuelta como inicio
+        repetir 2 veces inicio
+            gira-izquierda;
+        fin;
+    fin;
+
+    define-nueva-instruccion mirar-al-sur como inicio
+        si orientado-al-norte entonces inicio
+            media-vuelta;
+        fin
+        sino si orientado-al-este entonces inicio
+            gira-derecha;
+        fin
+        sino si orientado-al-oeste entonces inicio
+            gira-izquierda;
+        fin;
+    fin;
+
+    define-nueva-instruccion ir-a-esquina-inferior como inicio
+        mirar-al-sur;
+        mientras frente-libre hacer inicio
+            avanza;
+        fin;
+        gira-derecha;             
+        mientras frente-libre hacer inicio
+            avanza;
+        fin;
+        gira-derecha;          
+    fin;
+
+    define-nueva-instruccion borde como inicio
+        si izquierda-libre entonces inicio
+            gira-izquierda;
+            avanza;
+            apagate;
+        fin
+        sino inicio
+            si frente-libre entonces inicio
+                avanza;
+            fin
+            sino inicio
+                gira-derecha;
+            fin;
+            borde;
+        fin;
+    fin;
+
+    inicia-ejecucion
+        ir-a-esquina-inferior;
+       	borde;
+    termina-ejecucion
+
+finalizar-programa
