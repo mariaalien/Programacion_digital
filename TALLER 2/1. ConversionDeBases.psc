@@ -20,9 +20,9 @@ Algoritmo ConversionDeBases
             base = 8
             resultado = ""
             Mientras numero > 0 Hacer
-                residuo = numero MOD base //Generar digitos de la base destino
-                resultado = ConvertirATexto(residuo) + resultado // Los residuos se generan en orden inverso al que se leen
-                numero = trunc(numero/base) // Generar digitos de la base destino, cortando la parte decimal
+                residuo = numero MOD base //MOD traer el residuo de una división
+                resultado = ConvertirATexto(residuo) + resultado 
+                numero = trunc(numero/base) //trunc elimina la parte decimal de un número (corte)
             Fin Mientras
             Escribir "En octal es: ", resultado
 			
@@ -32,7 +32,7 @@ Algoritmo ConversionDeBases
             decimal = 0
             potencia = 0
             Mientras numero > 0 Hacer
-                digito = numero MOD 10
+                digito = numero MOD 10 
                 decimal = decimal + digito * 2^potencia
                 potencia = potencia + 1
                 numero = trunc(numero/10)
@@ -150,4 +150,5 @@ Algoritmo ConversionDeBases
             Escribir "Opción no válida"
 			
     Fin Segun
+	
 FinAlgoritmo
